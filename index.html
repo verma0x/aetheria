@@ -83,6 +83,13 @@
 
     .container { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
 
+    /* SVG Icon Defaults */
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
     /* Header & Toolbar */
     header {
       display: flex;
@@ -97,13 +104,16 @@
       width: 38px; height: 38px;
       background: linear-gradient(135deg, #a855f7, #6366f1);
       border-radius: 10px; display: grid; place-items: center;
-      color: white; font-size: 1.2rem;
+      color: white;
       box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
     }
     h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
 
     .header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       color: var(--text);
@@ -127,6 +137,9 @@
     }
     .search-box input:focus { border-color: var(--accent); }
     .btn-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       background: linear-gradient(135deg, #6366f1, #4f46e5); color: white;
       border: none; padding: 0.85rem 1.35rem; border-radius: 12px;
       font-weight: 600; cursor: pointer; transition: transform 0.15s;
@@ -155,9 +168,10 @@
     }
     .city-pill:hover { background: rgba(255, 255, 255, 0.16); }
     .city-pill .remove-city {
+      display: inline-flex;
+      align-items: center;
       color: var(--muted);
-      font-weight: 700;
-      margin-left: 0.2rem;
+      margin-left: 0.15rem;
     }
     .city-pill .remove-city:hover { color: #f87171; }
 
@@ -178,23 +192,26 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       margin-bottom: 0.25rem;
     }
     .city-name { font-size: 1.5rem; font-weight: 700; }
     .btn-pin {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
       border: none;
-      font-size: 1.15rem;
       cursor: pointer;
       color: var(--muted);
+      padding: 0.2rem;
       transition: transform 0.15s, color 0.15s;
     }
     .btn-pin:hover, .btn-pin.saved { color: #fbbf24; transform: scale(1.15); }
 
     .weather-desc { color: var(--muted); text-transform: capitalize; margin-bottom: 1rem; font-size: 0.95rem; }
-    .temp-row { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
-    .temp-icon { font-size: 3.2rem; line-height: 1; }
+    .temp-row { display: flex; justify-content: center; align-items: center; gap: 0.9rem; margin-bottom: 1.25rem; }
+    .temp-icon { display: flex; align-items: center; justify-content: center; color: #e2e8f0; }
     .temp-main { font-size: 3.8rem; font-weight: 800; line-height: 1; }
 
     .details-grid {
@@ -240,7 +257,7 @@
       scrollbar-color: var(--card-border) transparent;
     }
     .hourly-card {
-      flex: 0 0 82px;
+      flex: 0 0 84px;
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
@@ -249,10 +266,18 @@
       text-align: center;
       font-size: 0.85rem;
     }
-    .hourly-card .h-time { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.4rem; }
-    .hourly-card .h-icon { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .hourly-card .h-time { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.45rem; }
+    .hourly-card .h-icon { display: flex; justify-content: center; margin-bottom: 0.45rem; color: #e2e8f0; }
     .hourly-card .h-temp { font-weight: 700; font-size: 1rem; }
-    .hourly-card .h-rain { font-size: 0.72rem; color: #38bdf8; margin-top: 0.25rem; }
+    .hourly-card .h-rain {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      color: #38bdf8;
+      margin-top: 0.3rem;
+    }
 
     /* 5-Day Forecast Grid */
     .forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.85rem; }
@@ -261,9 +286,9 @@
       border: 1px solid var(--card-border); border-radius: 14px;
       padding: 1rem; text-align: center; font-size: 0.9rem;
     }
-    .forecast-card .day { color: var(--muted); margin-bottom: 0.45rem; }
-    .forecast-card .f-icon { font-size: 1.5rem; }
-    .forecast-card .temp { font-weight: 700; font-size: 1.05rem; margin-top: 0.45rem; }
+    .forecast-card .day { color: var(--muted); margin-bottom: 0.55rem; }
+    .forecast-card .f-icon { display: flex; justify-content: center; color: #e2e8f0; }
+    .forecast-card .temp { font-weight: 700; font-size: 1.05rem; margin-top: 0.55rem; }
 
     /* Compact Mode */
     body.compact-mode { padding: 1rem; }
@@ -285,7 +310,7 @@
       padding: 1.15rem;
     }
     body.pip-mode .temp-main { font-size: 2.8rem; }
-    body.pip-mode .temp-icon { font-size: 2.3rem; }
+    body.pip-mode .temp-icon svg { width: 42px; height: 42px; }
     body.pip-mode .details-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding-top: 0.9rem; }
     body.pip-mode .btn-pin { display: none; }
 
@@ -312,19 +337,43 @@
 <div class="container">
   <header>
     <div class="brand">
-      <div class="brand-icon">☁️</div>
+      <div class="brand-icon">
+        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+        </svg>
+      </div>
       <h1>Aetheria</h1>
     </div>
     <div class="header-actions">
-      <button class="btn-ghost" id="locateBtn" title="Use my current location">📍 Locate</button>
-      <button class="btn-ghost" id="compactBtn" title="Toggle compact widget view">🗗 Compact</button>
-      <button class="btn-ghost" id="pipBtn" title="Open as always-on-top floating widget">📌 Pop Out</button>
+      <button class="btn-ghost" id="locateBtn" title="Use my current location">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Locate
+      </button>
+      <button class="btn-ghost" id="compactBtn" title="Toggle compact widget view">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/>
+        </svg>
+        Compact
+      </button>
+      <button class="btn-ghost" id="pipBtn" title="Open as always-on-top floating widget">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+        Pop Out
+      </button>
     </div>
   </header>
 
   <div class="search-box">
     <input type="text" id="cityInput" placeholder="Enter city (e.g., Pune, Surat, Tokyo)..." autocomplete="off">
-    <button class="btn-search" id="searchBtn">Search</button>
+    <button class="btn-search" id="searchBtn">
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      Search
+    </button>
   </div>
 
   <div class="saved-cities" id="savedCities"></div>
@@ -336,11 +385,11 @@
       <div class="weather-card" id="weatherCard">
         <div class="card-top">
           <div class="city-name" id="cityName">--</div>
-          <button class="btn-pin" id="pinCityBtn" title="Save city">☆</button>
+          <button class="btn-pin" id="pinCityBtn" title="Save city"></button>
         </div>
         <div class="weather-desc" id="weatherDesc">--</div>
         <div class="temp-row">
-          <div class="temp-icon" id="tempIcon">☁️</div>
+          <div class="temp-icon" id="tempIcon"></div>
           <div class="temp-main" id="tempMain">--°C</div>
         </div>
         <div class="details-grid">
@@ -407,15 +456,53 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
   }[m]));
 
+  // --- Inline SVG Icon Library ---
+  const UI_ICONS = {
+    starOutline: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    starFilled: `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    close: `<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+    droplet: `<svg class="icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
+    popOut: `<svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+    dock: `<svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`
+  };
+
+  function getWeatherIcon(code, isDay, size = 24) {
+    const base = `class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+
+    if (code === 0) {
+      return isDay
+        ? `<svg ${base} style="color:#fbbf24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+        : `<svg ${base} style="color:#c7d2fe"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+    }
+    if (code === 1 || code === 2) {
+      return isDay
+        ? `<svg ${base} style="color:#fde047"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" stroke="#e2e8f0"/></svg>`
+        : `<svg ${base} style="color:#cbd5e1"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+    }
+    if (code === 45 || code === 48) {
+      return `<svg ${base} style="color:#94a3b8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/></svg>`;
+    }
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+      return `<svg ${base} style="color:#38bdf8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="#cbd5e1"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`;
+    }
+    if (code >= 71 && code <= 77) {
+      return `<svg ${base} style="color:#bae6fd"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="#e2e8f0"/><path d="M8 15h.01"/><path d="M8 19h.01"/><path d="M12 17h.01"/><path d="M12 21h.01"/><path d="M16 15h.01"/><path d="M16 19h.01"/></svg>`;
+    }
+    if (code >= 95) {
+      return `<svg ${base} style="color:#facc15"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" stroke="#cbd5e1"/><path d="m13 12-3 5h4l-3 5"/></svg>`;
+    }
+    return `<svg ${base} style="color:#cbd5e1"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
+  }
+
   // --- Saved Cities ---
   function renderSavedCities() {
     savedCitiesEl.innerHTML = '';
     savedCities.forEach(city => {
       const pill = document.createElement('div');
       pill.className = 'city-pill';
-      pill.innerHTML = `<span>${escapeHtml(city)}</span><span class="remove-city" title="Remove">×</span>`;
+      pill.innerHTML = `<span>${escapeHtml(city)}</span><span class="remove-city" title="Remove">${UI_ICONS.close}</span>`;
       pill.addEventListener('click', (e) => {
-        if (e.target.classList.contains('remove-city')) {
+        if (e.target.closest('.remove-city')) {
           savedCities = savedCities.filter(c => c !== city);
           localStorage.setItem(SAVED_KEY, JSON.stringify(savedCities));
           renderSavedCities();
@@ -432,7 +519,7 @@
   function updatePinButton() {
     const baseName = currentCityLabel.split(',')[0].trim();
     const isSaved = savedCities.some(c => c.toLowerCase() === baseName.toLowerCase());
-    pinCityBtn.textContent = isSaved ? '★' : '☆';
+    pinCityBtn.innerHTML = isSaved ? UI_ICONS.starFilled : UI_ICONS.starOutline;
     pinCityBtn.classList.toggle('saved', isSaved);
   }
 
@@ -496,7 +583,6 @@
         await loadWeatherForCoords(latitude, longitude, label);
       },
       () => {
-        // Fallback if location permission is denied
         fetchWeatherByCity(savedCities[0] || 'Pune');
       },
       { timeout: 6000 }
@@ -529,7 +615,6 @@
     const cur = weatherData.current;
     const isDay = cur.is_day === 1;
 
-    // Apply Dynamic Sky Theme
     const sky = getSkyTheme(cur.weather_code, isDay);
     document.body.setAttribute('data-sky', sky);
     if (pipWindowRef && !pipWindowRef.closed) {
@@ -538,13 +623,12 @@
 
     document.getElementById('cityName').textContent = label;
     document.getElementById('tempMain').textContent = `${Math.round(cur.temperature_2m)}°C`;
-    document.getElementById('tempIcon').textContent = getWeatherIcon(cur.weather_code, isDay);
+    document.getElementById('tempIcon').innerHTML = getWeatherIcon(cur.weather_code, isDay, 54);
     document.getElementById('feelsLike').textContent = `${Math.round(cur.apparent_temperature)}°C`;
     document.getElementById('humidity').textContent = `${cur.relative_humidity_2m}%`;
     document.getElementById('wind').textContent = `${Math.round(cur.wind_speed_10m)} km/h`;
     document.getElementById('weatherDesc').textContent = getWeatherInterpretation(cur.weather_code);
 
-    // AQI & UV
     const aqi = aqiData?.current?.us_aqi;
     const uv = aqiData?.current?.uv_index;
     const aqiEl = document.getElementById('aqiVal');
@@ -578,9 +662,9 @@
       hourlyStrip.innerHTML += `
         <div class="hourly-card">
           <div class="h-time">${i === startIdx ? 'Now' : hourStr}</div>
-          <div class="h-icon">${getWeatherIcon(code, hourIsDay)}</div>
+          <div class="h-icon">${getWeatherIcon(code, hourIsDay, 22)}</div>
           <div class="h-temp">${temp}°</div>
-          <div class="h-rain">💧 ${rain}%</div>
+          <div class="h-rain">${UI_ICONS.droplet} ${rain}%</div>
         </div>
       `;
     }
@@ -599,7 +683,7 @@
       forecastGrid.innerHTML += `
         <div class="forecast-card">
           <div class="day">${dayLabel}</div>
-          <div class="f-icon">${getWeatherIcon(code, true)}</div>
+          <div class="f-icon">${getWeatherIcon(code, true, 26)}</div>
           <div class="temp">${maxTemp}° / ${minTemp}°</div>
         </div>
       `;
@@ -637,17 +721,6 @@
     return codes[code] || 'Cloudy';
   }
 
-  function getWeatherIcon(code, isDay) {
-    if (code === 0) return isDay ? '☀️' : '🌙';
-    if (code === 1 || code === 2) return isDay ? '⛅' : '☁️';
-    if (code === 3) return '☁️';
-    if (code === 45 || code === 48) return '🌫️';
-    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️';
-    if (code >= 71 && code <= 77) return '❄️';
-    if (code >= 95) return '⛈️';
-    return '☁️';
-  }
-
   // --- Floating Widget (Document Picture-in-Picture) ---
   pipBtn.addEventListener('click', async () => {
     if (!('documentPictureInPicture' in window)) {
@@ -667,7 +740,6 @@
       });
       pipWindowRef = pipWindow;
 
-      // Copy styles into the floating window
       [...document.styleSheets].forEach(sheet => {
         try {
           const cssRules = [...sheet.cssRules].map(r => r.cssText).join('');
@@ -683,14 +755,13 @@
 
       pipPlaceholder.style.display = 'block';
       pipBtn.classList.add('active');
-      pipBtn.textContent = '↩ Dock';
+      pipBtn.innerHTML = `${UI_ICONS.dock} Dock`;
 
-      // Restore card when floating window is closed
       pipWindow.addEventListener('pagehide', () => {
         cardSlot.appendChild(weatherCard);
         pipPlaceholder.style.display = 'none';
         pipBtn.classList.remove('active');
-        pipBtn.textContent = '📌 Pop Out';
+        pipBtn.innerHTML = `${UI_ICONS.popOut} Pop Out`;
         pipWindowRef = null;
       });
     } catch (err) {
